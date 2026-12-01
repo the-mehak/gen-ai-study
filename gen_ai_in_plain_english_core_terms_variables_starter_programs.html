@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gen AI in Plain English: Core Terms, Variables &amp; Starter Programs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Balanced · Beginner Reference & Starter Kit · Answer-first full-width hero · Core Terminology, API Variables Table, Temperature Spectrum SVG, 4 Easy Starter Programs & Week-1 Band · Instrument Serif + Plus Jakarta Sans + JetBrains Mono · Dark Slate (#0E1117) + Cobalt (#3B82F6/#93C5FD) + Teal (#14B8A6/#5EEAD4) · 0px radius · Open hairlines & CSS figure/graph transitions · Horizontal Spectrum Bar Chart */
+
+    :root {
+      --paper: #0E1117;
+      --ink: #F1F5F9;
+      --ink2: #CBD5E1;
+      --mute: #9FB0C4;
+      --hair: #263042;
+      --accent: #3B82F6;
+      --accent-text: #93C5FD;
+      --accent-2: #14B8A6;
+      --accent-2-text: #5EEAD4;
+      --band-bg: #151B24;
+      --code-bg: #161D27;
+      --sec: 88px;
+      --gutter: 24px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      color-scheme: dark;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      padding: 68px clamp(24px, 10.4vw, 112px) 92px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0 var(--gutter);
+    }
+
+    .col-left { grid-column: 1 / 5; }
+    .col-right { grid-column: 5 / -1; }
+    .measure { max-width: 68ch; }
+
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(52px, 6.2vw, 88px);
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      margin: 0 0 22px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    h2 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(34px, 3.8vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      line-height: 1.35;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--ink2);
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--ink);
+    }
+
+    .hero {
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .deck {
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--ink2);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    .sec {
+      margin-top: var(--sec);
+    }
+
+    .rule-top {
+      border-top: 1px solid var(--hair);
+      padding-top: 36px;
+    }
+
+    .two-col-glossary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 44px;
+      margin-top: 24px;
+    }
+
+    .term-item {
+      padding: 20px 0;
+      border-top: 1px solid var(--hair);
+    }
+
+    .term-item h3 {
+      color: var(--accent-text);
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .term-analogy {
+      font-size: 15px;
+      color: var(--mute);
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88em;
+      color: var(--accent-2-text);
+    }
+
+    pre {
+      background: var(--code-bg);
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      margin: 14px 0 24px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--ink);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    pre:hover {
+      border-left-color: var(--accent-2);
+    }
+
+    pre code {
+      color: var(--ink);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 28px 0 12px;
+      font-size: 15.5px;
+    }
+
+    thead th {
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--mute);
+      padding: 12px 14px 12px 0;
+      border-bottom: 2px solid var(--ink);
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: 14px 14px 14px 0;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+      color: var(--ink2);
+    }
+
+    tbody td:first-child {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      white-space: nowrap;
+      color: var(--accent-2-text);
+    }
+
+    .program-block {
+      padding: 28px 0 12px;
+      border-top: 1px solid var(--hair);
+    }
+
+    .program-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--mute);
+      margin: 0 0 10px;
+    }
+
+    /* Visuals & CSS Transitions */
+    @keyframes fadeRise {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes barGrow {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    figure {
+      margin: 40px 0;
+      animation: fadeRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    figure .fig-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 0 0 14px;
+      max-width: 64ch;
+    }
+
+    figcaption {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--mute);
+      margin-top: 12px;
+      max-width: 72ch;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    figure:hover svg {
+      transform: translateY(-2px);
+    }
+
+    svg rect.bar-anim {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: barGrow 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: opacity 0.25s ease, filter 0.25s ease;
+    }
+
+    svg rect.bar-anim:hover {
+      opacity: 0.85;
+      filter: brightness(1.18);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      figure, svg rect.bar-anim {
+        animation: none;
+      }
+      svg, svg rect.bar-anim, pre {
+        transition: none;
+      }
+    }
+
+    .band {
+      background: var(--band-bg);
+      margin-left: calc(-1 * clamp(24px, 10.4vw, 112px));
+      margin-right: calc(-1 * clamp(24px, 10.4vw, 112px));
+      padding: 56px clamp(24px, 10.4vw, 112px);
+      margin-top: var(--sec);
+    }
+
+    .two-col-open {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 40px;
+      margin-top: 20px;
+    }
+
+    .sources-list {
+      font-size: 15px;
+      line-height: 1.6;
+      columns: 2;
+      column-gap: 40px;
+      padding-left: 20px;
+      color: var(--ink2);
+    }
+
+    .sources-list li {
+      break-inside: avoid;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .col-left, .col-right {
+        grid-column: 1 / -1;
+      }
+      .two-col-glossary, .two-col-open {
+        grid-template-columns: 1fr;
+      }
+      .sources-list {
+        columns: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1>Gen AI in plain English: core terms, variables, and starter programs</h1>
+    <p class="deck">A beginner-friendly companion glossary and coding quickstart for web developers. Learn the 12 terms you will hear every day, the 7 API variables that control model behavior, and 4 short programs you can run right away.</p>
+  </header>
+
+  <!-- SECTION 1: CORE TERMINOLOGY -->
+  <section class="sec">
+    <h2>Twelve Gen AI terms translated into web-dev concepts</h2>
+    <p class="measure">You don't need to memorize academic ML jargon to build AI apps. Nearly every core Generative AI concept has a direct parallel in web development.</p>
+
+    <div class="two-col-glossary">
+      <div class="term-item">
+        <h3>1. LLM (Large Language Model)</h3>
+        <p>A neural network trained on massive amounts of text and code to predict the next token in a sequence. In practice, you interact with it like a smart, probabilistic API.</p>
+        <p class="term-analogy"><strong>Web-dev analogy:</strong> Think of an LLM as a stateless external microservice that takes text in and returns text or JSON out.</p>
+      </div>
+
+      <div class="term-item">
+        <h3>2. Token</h3>
+        <p>The small chunk of text (roughly 3–4 characters or 3/4 of an English word) that models read, count, and bill you for. Both your input prompt and the model's reply count toward total tokens.</p>
+        <p class="term-analogy"><strong>Web-dev analogy:</strong> Like bytes or payload size in an HTTP request—except you pay per token.</p>
+      </div>
+
+      <div class="term-item">
+        <h3>3. Context Window</h3>
+        <p>The maximum number of tokens an LLM can hold in its "working memory" during a single API call (input + output combined). Anything beyond the limit gets cut off.</p>
+        <p class="term-analogy"><strong>Web-dev analogy:</strong> Like a request's maximum payload limit or RAM buffer for a single function execution.</p>
+      </div>
+
+      <div class="term-item">
+        <h3>4. Prompt &amp; System Prompt</h3>
+        <p>A <em>prompt</em> is the input text you send to the model. A <em>system prompt</em> is a hidden, high-priority instruction at the top of the conversation that sets the AI's rules, persona, and output format.</p>
+        <p class="term-analogy"><strong>Web-dev analogy:</strong> System prompt = server-side config/middleware; User prompt = incoming client form input.</p>
+      </div>
+
+      <div class="term-item">
+        <h3>5. Hallucination</h3>
+        <p>When a model generates a confident-sounding answer, URL, or fact that is completely made up because it is predicting plausible text rather than looking up verified truth.</p>
+        <p class="term-analogy"><strong>Web-dev analogy:</strong> Like a mock API returning realistic-looking fake data when you forget to connect the real database.</p>
+      </div>
+
+      <div class="term-item">
+        <h3>6. Embedding</h3>
+        <p>A list of numbers (a vector, like <code>[0.021, -0.44, ...]</code>) that represents the <em>meaning</em> of a sentence. Texts with similar meanings have numbers that sit close together mathematically.</p>
+        <p class="term-analogy"><strong>Web-dev analogy:</strong> Like a smart hash—except instead of exact matches, similar meanings produce nearby coordinates.</p>
+      </div>
+
+      <div class="term-item">
+        <h3>7. Vector Database</h3>
+        <p>A database built to store embeddings and quickly find the closest matches to a user's question (for example, <a href="https://qdrant.tech/" target="_blank" rel="noopener noreferrer">Qdrant</a>, <a href="https://docs.pinecone.io/integrations/langchain" target="_blank" rel="noopener noreferrer">Pinecone</a>, or PostgreSQL's <a href="https://github.com/pgvector/pgvector#hnsw" target="_blank" rel="noopener noreferrer">pgvector</a>).</p>
+        <p class="term-analogy"><strong>Web-dev analogy:</strong> Like PostgreSQL or Elasticsearch, but searching by "meaning" instead of exact <code>LIKE '%word%'</code> matches.</p>
+      </div>
+
+      <div class="term-item">
+        <h3>8. RAG (Retrieval-Augmented Generation)</h3>
+        <p>A pattern where your app searches your private docs in a vector database first, pastes the relevant snippets into the prompt, and asks the LLM to answer using only those facts.</p>
+        <p class="term-analogy"><strong>Web-dev analogy:</strong> Querying your database first, then passing the rows into a template before rendering the response.</p>
+      </div>
+
+      <div class="term-item">
+        <h3>9. Fine-Tuning</h3>
+        <p>Taking a pre-trained open-weight model and training it further on hundreds or thousands of your own examples so it adopts a specific style, format, or domain skill.</p>
+        <p class="term-analogy"><strong>Web-dev analogy:</strong> Forking an open-source library and customizing it, rather than just passing config flags to an API.</p>
+      </div>
+
+      <div class="term-item">
+        <h3>10. Tool / Function Calling</h3>
+        <p>Giving the LLM a list of functions it is allowed to request (like <code>get_weather</code> or <code>query_orders</code>). The model outputs JSON asking your code to run the function and return the result.</p>
+        <p class="term-analogy"><strong>Web-dev analogy:</strong> The AI acts like a frontend client requesting a specific backend REST endpoint.</p>
+      </div>
+
+      <div class="term-item">
+        <h3>11. AI Agent</h3>
+        <p>A program where an LLM runs in a loop: it thinks, calls a tool, reads the tool's output, and decides what to do next until the task is finished.</p>
+        <p class="term-analogy"><strong>Web-dev analogy:</strong> A <code>while</code> loop or state machine where the LLM decides which branch to run next.</p>
+      </div>
+
+      <div class="term-item">
+        <h3>12. Streaming (SSE)</h3>
+        <p>Sending the model's reply word-by-word (token-by-token) to the browser as it is generated instead of making the user stare at a loading spinner for 10 seconds.</p>
+        <p class="term-analogy"><strong>Web-dev analogy:</strong> Standard Server-Sent Events (SSE) or chunked HTTP responses.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: COMMON API VARIABLES -->
+  <section class="sec rule-top">
+    <h2>Seven variables you will use in almost every AI call</h2>
+    <p class="measure">When you call the <a href="https://developers.openai.com/api/docs" target="_blank" rel="noopener noreferrer">OpenAI API</a>, <a href="https://platform.claude.com/docs/en/home" target="_blank" rel="noopener noreferrer">Anthropic Claude API</a>, or <a href="https://aistudio.google.com/docs" target="_blank" rel="noopener noreferrer">Google Gemini API</a>, you control the model by passing a handful of standard variables.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Variable Name</th>
+          <th>Data Type</th>
+          <th>Typical Values</th>
+          <th>What It Controls</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">model</td>
+          <td>string</td>
+          <td><code>"gpt-..."</code>, <code>"claude-..."</code>, <code>"gemini-..."</code></td>
+          <td>Selects which AI model handles the request (fast/cheap vs. deep reasoning).</td>
+        </tr>
+        <tr>
+          <td class="mono">messages</td>
+          <td>array of objects</td>
+          <td><code>[{"role": "user", "content": "..."}]</code></td>
+          <td>The conversation history, usually containing <code>system</code>, <code>user</code>, and <code>assistant</code> turns.</td>
+        </tr>
+        <tr>
+          <td class="mono">temperature</td>
+          <td>float</td>
+          <td><code>0.0</code> to <code>1.0+</code> (default ~0.7–1.0)</td>
+          <td>Controls randomness. <code>0.0</code> is focused and repeatable; <code>0.9</code> is creative and varied.</td>
+        </tr>
+        <tr>
+          <td class="mono">max_tokens</td>
+          <td>integer</td>
+          <td><code>100</code> to <code>4096+</code></td>
+          <td>Hard cap on how long the model's reply can be, protecting your latency and budget.</td>
+        </tr>
+        <tr>
+          <td class="mono">top_p</td>
+          <td>float</td>
+          <td><code>0.1</code> to <code>1.0</code></td>
+          <td>Nucleus sampling: limits word choices to the top probability mass. Usually leave at <code>1.0</code> if tuning <code>temperature</code>.</td>
+        </tr>
+        <tr>
+          <td class="mono">stream</td>
+          <td>boolean</td>
+          <td><code>true</code> or <code>false</code></td>
+          <td>When <code>true</code>, sends tokens as they generate (typing effect) instead of waiting for the full reply.</td>
+        </tr>
+        <tr>
+          <td class="mono">response_format</td>
+          <td>object / schema</td>
+          <td>JSON Schema / <a href="https://pydantic.dev/docs/validation/dev/get-started/" target="_blank" rel="noopener noreferrer">Pydantic</a> class</td>
+          <td>Forces the model to reply with valid, predictable JSON matching your exact field names.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- SVG CHART: TEMPERATURE SPECTRUM -->
+    <figure>
+      <div class="fig-title">Lower temperature (0.0–0.2) locks in factual accuracy; higher values (0.7–1.0) unlock creative variety</div>
+      <svg viewBox="0 0 700 280" width="100%" role="img" aria-label="Horizontal range chart showing recommended temperature settings by task type">
+        <!-- Gridlines -->
+        <line x1="230" y1="24" x2="230" y2="235" stroke="#475569" stroke-width="1" />
+        <line x1="335" y1="24" x2="335" y2="235" stroke="#263042" stroke-width="1" />
+        <line x1="440" y1="24" x2="440" y2="235" stroke="#263042" stroke-width="1" />
+        <line x1="545" y1="24" x2="545" y2="235" stroke="#263042" stroke-width="1" />
+        <line x1="650" y1="24" x2="650" y2="235" stroke="#263042" stroke-width="1" />
+
+        <!-- Axis labels -->
+        <text x="230" y="258" font-family="JetBrains Mono, monospace" font-size="13" fill="#9FB0C4" text-anchor="middle">0.0</text>
+        <text x="335" y="258" font-family="JetBrains Mono, monospace" font-size="13" fill="#9FB0C4" text-anchor="middle">0.25</text>
+        <text x="440" y="258" font-family="JetBrains Mono, monospace" font-size="13" fill="#9FB0C4" text-anchor="middle">0.50</text>
+        <text x="545" y="258" font-family="JetBrains Mono, monospace" font-size="13" fill="#9FB0C4" text-anchor="middle">0.75</text>
+        <text x="650" y="258" font-family="JetBrains Mono, monospace" font-size="13" fill="#9FB0C4" text-anchor="middle">1.0</text>
+
+        <!-- Row 1: JSON & Data Extraction (0.0 - 0.1 = 42px) -->
+        <text x="216" y="54" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#F1F5F9" text-anchor="end">JSON &amp; Data Extraction</text>
+        <rect class="bar-anim" x="230" y="35" width="42" height="26" fill="#14B8A6" />
+        <text x="284" y="53" font-family="JetBrains Mono, monospace" font-size="13" fill="#5EEAD4">0.0 – 0.1</text>
+
+        <!-- Row 2: Code & SQL Generation (0.0 - 0.3 = 126px) -->
+        <text x="216" y="102" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#F1F5F9" text-anchor="end">Code &amp; SQL Generation</text>
+        <rect class="bar-anim" x="230" y="83" width="126" height="26" fill="#14B8A6" />
+        <text x="368" y="101" font-family="JetBrains Mono, monospace" font-size="13" fill="#5EEAD4">0.0 – 0.3</text>
+
+        <!-- Row 3: General Chat & Q&A (0.3 - 0.7 -> x=356, w=168) -->
+        <text x="216" y="150" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#F1F5F9" text-anchor="end">General Chat &amp; Support</text>
+        <rect class="bar-anim" x="356" y="131" width="168" height="26" fill="#3B82F6" />
+        <text x="536" y="149" font-family="JetBrains Mono, monospace" font-size="13" fill="#93C5FD">0.3 – 0.7</text>
+
+        <!-- Row 4: Creative Writing & Ideas (0.7 - 1.0 -> x=524, w=126) -->
+        <text x="216" y="198" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#F1F5F9" text-anchor="end">Brainstorming &amp; Copy</text>
+        <rect class="bar-anim" x="524" y="179" width="126" height="26" fill="#3B82F6" />
+        <text x="512" y="197" font-family="JetBrains Mono, monospace" font-size="13" fill="#93C5FD" text-anchor="end">0.7 – 1.0</text>
+      </svg>
+      <figcaption>Recommended <code>temperature</code> ranges by task type. Start at <code>0.0</code> whenever you need reliable, repeatable software behavior.</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 3: 4 EASY STARTER PROGRAMS -->
+  <section class="sec rule-top">
+    <h2>Four beginner programs you can run in under five minutes</h2>
+    <p class="measure">Each script below focuses on one core concept—no complex frameworks required. Swap in your own API key (or point the base URL to <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama</a> locally) and experiment.</p>
+
+    <div class="program-block">
+      <h3>Program 1: Your First "Hello, AI" Call</h3>
+      <p class="program-meta">Language: Python · Concept: Basic prompt &amp; response · Prerequisites: pip install openai</p>
+      <p class="measure">This 8-line script sends a single user message and prints the text reply.</p>
+      <pre><code>from openai import OpenAI
+
+client = OpenAI()  # Reads OPENAI_API_KEY from your environment
+
+response = client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=[{"role": "user", "content": "Explain REST APIs in 2 sentences."}]
+)
+
+print(response.choices[0].message.content)</code></pre>
+    </div>
+
+    <div class="program-block">
+      <h3>Program 2: Testing <code>temperature</code> &amp; <code>max_tokens</code></h3>
+      <p class="program-meta">Language: Python · Concept: Controlling creativity and output length</p>
+      <p class="measure">Run the exact same prompt twice with different <code>temperature</code> values to see how randomness changes the output.</p>
+      <pre><code>from openai import OpenAI
+
+client = OpenAI()
+prompt = "Give me 1 tagline for a developer coffee shop."
+
+for temp in [0.0, 0.9]:
+    res = client.chat.completions.create(
+        model="gpt-4o-mini",
+        temperature=temp,
+        max_tokens=40,
+        messages=[{"role": "user", "content": prompt}]
+    )
+    print(f"Temp {temp}: {res.choices[0].message.content}")</code></pre>
+    </div>
+
+    <div class="program-block">
+      <h3>Program 3: A Role-Based Helper with a <code>system</code> Prompt</h3>
+      <p class="program-meta">Language: JavaScript (Node.js) · Concept: System instructions · Prerequisites: npm install openai</p>
+      <p class="measure">Notice how clean this looks in JavaScript. The <code>system</code> message sets strict rules so the model behaves like a concise code reviewer.</p>
+      <pre><code>import OpenAI from "openai";
+
+const client = new OpenAI();
+
+const response = await client.chat.completions.create({
+  model: "gpt-4o-mini",
+  temperature: 0.2,
+  messages: [
+    {
+      role: "system",
+      content: "You are a concise code reviewer. Reply with 1 bug and 1 fix."
+    },
+    {
+      role: "user",
+      content: "const total = items.reduce((a, b) => a + b.price);"
+    }
+  ]
+});
+
+console.log(response.choices[0].message.content);</code></pre>
+    </div>
+
+    <div class="program-block">
+      <h3>Program 4: Extracting Clean JSON with Pydantic</h3>
+      <p class="program-meta">Language: Python · Concept: Structured outputs · Prerequisites: pip install openai pydantic</p>
+      <p class="measure">In real web apps, you rarely want raw paragraphs—you want typed JSON you can save straight into a database. <a href="https://pydantic.dev/docs/validation/dev/get-started/" target="_blank" rel="noopener noreferrer">Pydantic</a> defines the exact shape you expect.</p>
+      <pre><code>from openai import OpenAI
+from pydantic import BaseModel
+
+class MovieReview(BaseModel):
+    title: str
+    sentiment: str
+    rating_out_of_10: int
+
+client = OpenAI()
+completion = client.beta.chat.completions.parse(
+    model="gpt-4o-mini",
+    messages=[
+        {"role": "system", "content": "Extract movie review details."},
+        {"role": "user", "content": "Inception blew my mind! Easy 9 out of 10."}
+    ],
+    response_format=MovieReview,
+)
+
+data = completion.choices[0].message.parsed
+print(data.title, data.sentiment, data.rating_out_of_10)</code></pre>
+    </div>
+  </section>
+
+  <!-- WEEK 1 HABITS BAND -->
+  <section class="band">
+    <h2>Four habits to build in your first week</h2>
+    <div class="two-col-open">
+      <div>
+        <h3>1. Always check token usage</h3>
+        <p>Print <code>response.usage</code> after your calls so you develop an intuition for how many tokens a prompt and response actually consume.</p>
+      </div>
+      <div>
+        <h3>2. Default to <code>temperature=0</code> for code &amp; JSON</h3>
+        <p>If an output will be parsed by software, keep temperature near zero so your app behaves predictably.</p>
+      </div>
+      <div>
+        <h3>3. Try local models with Ollama</h3>
+        <p>Install <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama</a> to run open-weight models on your own machine for free—it even supports the exact same OpenAI SDK format.</p>
+      </div>
+      <div>
+        <h3>4. Keep prompts in separate files or constants</h3>
+        <p>Treat prompts like SQL queries or HTML templates: version them cleanly instead of burying long strings inside route handlers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="sec rule-top">
+    <h2>Sources</h2>
+    <ol class="sources-list">
+      <li><a href="https://developers.openai.com/api/docs" target="_blank" rel="noopener noreferrer">OpenAI API Platform Documentation</a></li>
+      <li><a href="https://platform.claude.com/docs/en/home" target="_blank" rel="noopener noreferrer">Anthropic Claude Platform Documentation</a></li>
+      <li><a href="https://aistudio.google.com/docs" target="_blank" rel="noopener noreferrer">Google Gemini API Documentation (AI Studio)</a></li>
+      <li><a href="https://pydantic.dev/docs/validation/dev/get-started/" target="_blank" rel="noopener noreferrer">Pydantic Validation Documentation</a></li>
+      <li><a href="https://qdrant.tech/" target="_blank" rel="noopener noreferrer">Qdrant Vector Search Engine</a></li>
+      <li><a href="https://docs.pinecone.io/integrations/langchain" target="_blank" rel="noopener noreferrer">Pinecone Vector Database Documentation</a></li>
+      <li><a href="https://github.com/pgvector/pgvector#hnsw" target="_blank" rel="noopener noreferrer">pgvector HNSW Indexing Reference (GitHub)</a></li>
+      <li><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama Local Model Runtime</a></li>
+    </ol>
+  </section>
+
+</body>
+</html>
